@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Arrastar e Soltar: TI</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div id="difficulty-selector">
+        <h1>Organize as Tecnologias</h1>
+        <p>Arraste cada item para sua categoria correta. Você começa com 100 pontos e perde 5 a cada erro.</p>
+        
+        <div class="select-container">
+            <label for="difficulty-select">Escolha o nível:</label>
+            <select id="difficulty-select">
+                <option value="" disabled selected>Selecione um nível</option>
+                <option value="facil">Fácil (12 itens)</option>
+                <option value="medio">Médio (20 itens)</option>
+                <option value="dificil">Difícil (Todos os itens)</option>
+            </select>
+        </div>
+        <button id="start-game-btn" class="btn">Iniciar Jogo</button>
+        </div>
+
+    <div id="game-area" style="display: none;">
+        <div class="score-container">
+            <h2>Pontuação: <span id="score">100</span></h2>
+        </div>
+
+        <div id="item-bank">
+        </div>
+
+        <div id="drop-zones">
+            <div class="drop-zone" data-category="linguagem">
+                <h3>Linguagens de Programação</h3>
+                <div class="dropped-items"></div>
+            </div>
+            <div class="drop-zone" data-category="framework">
+                <h3>Frameworks / Bibliotecas</h3>
+                <div class="dropped-items"></div>
+            </div>
+            <div class="drop-zone" data-category="relacional">
+                <h3>Banco de Dados Relacional</h3>
+                <div class="dropped-items"></div>
+            </div>
+            <div class="drop-zone" data-category="nao-relacional">
+                <h3>Banco de Dados Não Relacional</h3>
+                <div class="dropped-items"></div>
+            </div>
+        </div>
+    </div>
+    <audio id="sound-correct" src="correto.mp3"></audio>
+    <audio id="sound-error" src="silvio_santos_errou.mp3"></audio>
+    <audio id="sound-victory" src="free_fire_booyah.mp3"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+/* Importando fontes pixeladas */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+    /* Paleta de cores inspirada em Celeste (Mantida) */
+    --bg-color-dark: #1A1A2E; 
+    --bg-color-medium: #2E2E4A; 
+    --accent-pink: #FF004D; 
+    --accent-cyan: #00E8FC; 
+    --highlight-yellow: #FFEC27;
+    --text-white: #FFFFFF;
+    --text-grey: #CCCCCC;
+    --outline-color: #0F0F1A;
+
+    /* Cores para os botões (Inspirado na sua imagem) */
+    --btn-bg-light: #f0f0f0;
+    --btn-bg-dark: #dcdcdc;
+    --btn-border: #aaa;
+    --btn-text-color: #222;
+
+    /* Cores de Feedback para o FLASH SÓLIDO */
+    --feedback-correct-flash: #32CD32; /* Verde limão */
+    --feedback-incorrect-flash: #E63946; /* Vermelho forte */
+    --drag-over-bg: rgba(0, 232, 252, 0.3);
+}
+
+/* Fundo estrelado (Mantido) */
+@keyframes twinkle {
+    0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+    100% { background-position: 50% 100%, 0% 50%, 100% 50%; }
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--bg-color-dark);
+    background-image: 
+        radial-gradient(circle, #fff 1px, transparent 1px),
+        radial-gradient(circle, #ccc 1px, transparent 1px),
+        radial-gradient(circle, #aaa 0.5px, transparent 0.5px);
+    background-size: 
+        100px 100px, 70px 70px, 50px 50px;
+    background-position: 0 0, 30px 30px, 15px 15px;
+    animation: twinkle 60s linear infinite;
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Títulos (Fonte Celeste, Sombra mais suave) */
+h1, h2, h3, .btn, #start-game-btn, #difficulty-select {
+    font-family: 'Press Start 2P', cursive;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    text-shadow: 2px 2px 3px var(--outline-color); 
+    letter-spacing: 1px;
+}
+
+/* Contêineres (Cantos arredondados, sombra suave) */
+#difficulty-selector, .score-container, .drop-zone {
+    background-color: var(--bg-color-medium);
+    border: 2px solid var(--accent-cyan);
+    border-radius: 12px; 
+    padding: 30px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4), inset 0 0 10px rgba(15,15,26,0.5);
+}
+
+#difficulty-selector {
+    text-align: center;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#difficulty-selector h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: var(--accent-pink);
+}
+
+#difficulty-selector p {
+    font-family: 'VT323', monospace;
+    font-size: 1.2em;
+    color: var(--text-grey);
+    line-height: 1.5;
+    text-shadow: none;
+    text-transform: none;
+}
+
+.select-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.select-container label {
+    font-size: 0.9em;
+    color: var(--text-grey);
+    text-shadow: none;
+}
+
+/* Botões (Estilo mais suave) */
+#difficulty-select, #start-game-btn {
+    font-size: 0.9em;
+    padding: 12px 20px;
+    border-radius: 8px; 
+    border: 1px solid var(--text-grey);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: all 0.1s ease-out;
+    width: 80%;
+    max-width: 300px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10L12 15L17 10H7Z' fill='%23CCCCCC'/%3E%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 14px auto;
+}
+
+#difficulty-select {
+    background-color: var(--bg-color-dark);
+    color: var(--text-grey);
+}
+
+#start-game-btn {
+    background-color: var(--accent-pink);
+    color: var(--text-white);
+    border-color: var(--text-white);
+    margin-top: 10px;
+}
+
+#difficulty-select:active, #start-game-btn:active {
+    box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    transform: translateY(2px);
+}
+
+#game-area {
+    width: 100%;
+    max-width: 1400px;
+}
+
+.score-container {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+}
+
+.score-container h2 {
+    font-size: 1.2em;
+    margin: 0;
+    color: var(--accent-cyan);
+}
+
+#score {
+    font-size: 2.2em;
+    color: var(--highlight-yellow);
+    text-shadow: 2px 2px 3px var(--outline-color);
+}
+
+#item-bank {
+    background-color: rgba(15, 15, 26, 0.5);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px; 
+    border: 2px dashed var(--accent-cyan);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    min-height: 80px;
+}
+
+/* * -------------------------------------------
+ * MUDANÇA AQUI: Estilo da Fonte dos Itens
+ * -------------------------------------------
+ */
+.draggable-item {
+    background: linear-gradient(to bottom, var(--btn-bg-light), var(--btn-bg-dark));
+    color: var(--btn-text-color);
+    border: 1px solid var(--btn-border);
+    padding: 10px 16px;
+    border-radius: 8px; 
+    cursor: grab;
+    
+    /* Esta é a fonte limpa, como na sua imagem */
+    font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+    font-size: 1em; /* Tamanho ajustado */
+    font-weight: bold;
+    text-transform: none; /* Garante que não é all-caps */
+    
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3), 
+                inset 0 1px 1px #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+/* Fim da Mudança */
+
+.draggable-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 8px rgba(0,0,0,0.4), 
+                inset 0 1px 1px #ffffff;
+}
+
+.draggable-item.dragging {
+    opacity: 0.9;
+    background-color: var(--accent-cyan);
+    color: var(--outline-color);
+    transform: scale(1.1) rotate(3deg); 
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+#drop-zones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.drop-zone {
+    padding: 20px;
+    min-height: 200px;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.drop-zone h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: var(--accent-pink);
+}
+
+.drop-zone .dropped-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 50px;
+}
+
+.drop-zone.drag-over {
+    background-color: var(--drag-over-bg);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px var(--accent-cyan);
+}
+
+/* Animação de "Flash" Sólido (Mantida) */
+@keyframes flashCorrect {
+    0% { background-color: var(--bg-color-medium); }
+    50% { background-color: var(--feedback-correct-flash); } /* Verde */
+    100% { background-color: var(--bg-color-medium); }
+}
+
+@keyframes flashIncorrect {
+    0% { background-color: var(--bg-color-medium); }
+    50% { background-color: var(--feedback-incorrect-flash); } /* Vermelho */
+    100% { background-color: var(--bg-color-medium); }
+}
+
+.drop-zone.correct {
+    animation: flashCorrect 0.4s ease-out; 
+}
+
+.drop-zone.incorrect {
+    animation: flashIncorrect 0.4s ease-out;
+}
+
+/* Item solto corretamente (cor de Morango, estilo de botão) */
+.item-correctly-dropped {
+    background: linear-gradient(to bottom, var(--highlight-yellow), #E6D320) !important; 
+    color: var(--outline-color) !important;
+    border-color: #C0B01A !important;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3), inset 0 1px 1px #FFFFAA !important;
+    cursor: default !important;
+}
+
+
+/* SweetAlert (Estilo arredondado e suave) */
+.swal-90s-popup {
+    background: var(--bg-color-medium) !important;
+    color: var(--text-white) !important;
+    border: 2px solid var(--accent-cyan) !important;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4) !important;
+    border-radius: 12px !important; 
+}
+
+.swal-90s-title {
+    font-family: 'Press Start 2P', cursive !important;
+    text-transform: uppercase !important;
+    color: var(--accent-pink) !important;
+    text-shadow: 2px 2px 3px var(--outline-color) !important;
+    font-size: 1.5em !important;
+}
+
+.swal2-html-container, .swal2-content {
+    font-family: 'VT323', monospace !important;
+    color: var(--text-white) !important;
+    font-size: 1.2em !important;
+    line-height: 1.4em !important;
+}
+
+.swal-90s-button,
+.swal-90s-button-success {
+    font-family: 'Press Start 2P', cursive !important;
+    text-transform: uppercase !important;
+    font-size: 0.8em !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important; 
+    border: 1px solid var(--outline-color) !important;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3) !important;
+    transition: all 0.1s ease-out !important;
+}
+
+.swal-90s-button { 
+    background-color: var(--accent-pink) !important;
+    color: var(--text-white) !important;
+}
+
+.swal-90s-button-success { 
+    background-color: var(--highlight-yellow) !important;
+    color: var(--outline-color) !important;
+}
+
+.swal-90s-button:active,
+.swal-90s-button-success:active {
+    box-shadow: 0 1px 1px rgba(0,0,0,0.3) !important;
+    transform: translateY(2px) !important;
+}
